@@ -102,3 +102,4 @@ if __name__ == '__main__':
         seed_data()
     app.run(debug=True)
 # trying
+# not sure why
