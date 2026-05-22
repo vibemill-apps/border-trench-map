@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chile Border Shield Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>Border Shield Map</h1>
+            <p>Tracking Chile's northern border infrastructure and migration hotspots</p>
+        </div>
+        <div class="filters">
+            <div class="filter-group">
+                <label for="category-filter">Category</label>
+                <select id="category-filter">
+                    <option value="">All Categories</option>
+                    <option value="Trench">Trench</option>
+                    <option value="Checkpoint">Checkpoint</option>
+                    <option value="Barrier">Barrier</option>
+                    <option value="Protest">Protest</option>
+                    <option value="Migrant Camp">Migrant Camp</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="status-filter">Status</label>
+                <select id="status-filter">
+                    <option value="">All Statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Under Construction">Under Construction</option>
+                    <option value="Planned">Planned</option>
+                </select>
+            </div>
+            <div class="filter-group search-group">
+                <label for="search-input">Search</label>
+                <input type="text" id="search-input" placeholder="Search by name...">
+            </div>
+            <div class="filter-actions">
+                <button id="clear-filters" class="btn-secondary">Clear Filters</button>
+                <button id="share-link" class="btn-primary" title="Copy shareable link">🔗 Share View</button>
+            </div>
+            <div id="share-tooltip" class="tooltip hidden">Link copied!</div>
+        </div>
+        <div id="points-list" class="points-list">
+            <!-- dynamically filled -->
+        </div>
+    </div>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
+<!-- fix later -->
